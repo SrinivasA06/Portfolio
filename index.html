@@ -686,6 +686,27 @@
       line-height: 1.8;
     }
 
+    .exp-points {
+      list-style: none;
+      max-width: 760px;
+    }
+
+    .exp-points li {
+      position: relative;
+      padding-left: 1.3rem;
+      margin-bottom: 0.45rem;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .exp-points li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
     /* PROJECTS */
     .projects-grid {
       display: grid;
@@ -973,10 +994,11 @@
 
       .nav-links a {
         letter-spacing: 0.08em;
+        white-space: nowrap;
       }
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1080px) {
       .nav-links {
         display: none;
       }
@@ -1077,7 +1099,7 @@
   <section id="hero">
     <div class="hero-grid">
       <div class="hero-left animate-up" style="animation-delay: 0.1s;">
-        <div class="hero-tag">AI Engineer and Researcher</div>
+        <div class="hero-tag">Gen AI Engineer at Virtusa</div>
         <h1>Building<br>Intelligent<br>Systems.</h1>
         <div class="hero-name-block">
           <div class="hero-name">Srinivas Allanki</div>
@@ -1086,8 +1108,8 @@
       </div>
       <div class="hero-right animate-up" style="animation-delay: 0.3s;">
         <p class="hero-summary">
-          AI Engineer specializing in production-ready machine learning systems, large language model applications, and
-          computer vision solutions. MS in Data Analytics and Visualization from Yeshiva University. AWS
+          Gen AI Engineer at Virtusa building production LLM agents, orchestration layers and computer vision
+          systems. MS in Data Analytics and Visualization from Yeshiva University. AWS
           Certified
           Solutions Architect and Data Engineer. <br><br>Published researcher and two-time national and international
           award
@@ -1227,46 +1249,77 @@
 
       <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <div class="timeline-meta">October 2025 — December 2025 &nbsp;|&nbsp; Remote</div>
+        <div class="timeline-meta">Nov 2026 — Present &nbsp;|&nbsp; Remote</div>
+        <h3>Gen AI Engineer</h3>
+        <div class="company">Virtusa · Full-time</div>
+        <div class="tags" style="margin-top:0.85rem;"><span class="tag">Generative AI</span><span class="tag">LLMs</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">Jun 2026 — Nov 2026 &nbsp;|&nbsp; Remote</div>
+        <h3>AI Engineer (Donegal Insurance Group)</h3>
+        <div class="company">TechPundits Inc. · Contract</div>
+        <ul class="exp-points">
+            <li>Replaced the OpenAI Assistants API with an in-house LangChain/LangGraph orchestration layer for a legacy reporting platform</li>
+            <li>Built an AI agent harness with compliance and policy gates, plus self-healing recovery when tool calls fail</li>
+            <li>Set up team-wide AI-assisted development with Claude Code and Windsurf, including custom skills and plugins</li>
+            <li>Built Quote Analysis dashboards (C#/.NET, SQL Server) that track 700+ quote journeys from first click to bind</li>
+            <li>Extended JavaScript telemetry to capture drop-off signals across 1M+ events/day</li>
+        </ul>
+        <div class="tags" style="margin-top:0.85rem;"><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">AI Agents</span><span class="tag">C# / .NET</span><span class="tag">SQL Server</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">Oct 2025 — Dec 2025 &nbsp;|&nbsp; Remote</div>
         <h3>AI Agent Builder Intern</h3>
-        <div class="company">NeuralSeek</div>
-        <p>Built an LLM-based agent on the NeuralSeek platform to automate employee performance evaluation, processing
-          internal HR data and project metrics for management insights. Gained hands-on experience with prompt
-          engineering, data integration, and enterprise-grade agent configuration workflows for intelligent automation
-          systems.</p>
-        <div class="tags" style="margin-top:0.85rem;">
-          <span class="tag">LLMs</span><span class="tag">Prompt Engineering</span><span class="tag">Agent
-            Systems</span><span class="tag">HR Analytics</span>
-        </div>
+        <div class="company">NeuralSeek · Internship</div>
+        <ul class="exp-points">
+            <li>Built an LLM-powered HR analytics assistant that automates employee-performance queries</li>
+            <li>Configured agent workflows to retrieve, summarize and analyze enterprise HR data</li>
+            <li>Validated AI-generated reports against sample data to improve accuracy</li>
+        </ul>
+        <div class="tags" style="margin-top:0.85rem;"><span class="tag">LLMs</span><span class="tag">Agent Systems</span><span class="tag">HR Analytics</span></div>
       </div>
 
       <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <div class="timeline-meta">August 2022 — July 2023 &nbsp;|&nbsp; Vijayawada, India</div>
-        <h3>AI Research Assistant</h3>
-        <div class="company">Koneru Lakshmaiah Educational Foundation</div>
-        <p>Engineered an intelligent parking system using MobileNetSSDv3 for real-time object detection and Deep SORT
-          for multi-object tracking across video streams. Integrated RTMP camera feeds with a computer vision pipeline
-          for automated space occupancy detection. Deployed on a Linux server using Docker containerization, reducing
-          driver wait time by 40%.</p>
-        <div class="tags" style="margin-top:0.85rem;">
-          <span class="tag">MobileNet SSD</span><span class="tag">Deep SORT</span><span class="tag">Docker</span><span
-            class="tag">OpenCV</span><span class="tag">Linux</span>
-        </div>
+        <div class="timeline-meta">Aug 2022 — Nov 2023 &nbsp;|&nbsp; Hybrid</div>
+        <h3>AI &amp; Computer Vision Engineer</h3>
+        <div class="company">KL University · Full-time</div>
+        <ul class="exp-points">
+            <li>Built real-time parking detection (MobileNet-SSDv3 + Deep SORT) that cut driver wait times by 40%</li>
+            <li>Processed 23 RTMP camera feeds with NVIDIA DeepStream</li>
+            <li>Deployed with Docker on Linux and optimized for Jetson Nano edge devices</li>
+        </ul>
+        <div class="tags" style="margin-top:0.85rem;"><span class="tag">MobileNet SSD</span><span class="tag">Deep SORT</span><span class="tag">DeepStream</span><span class="tag">Docker</span><span class="tag">Jetson Nano</span></div>
       </div>
 
       <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <div class="timeline-meta">June 2021 — July 2022 &nbsp;|&nbsp; Pune, India</div>
-        <h3>Robotics and Computer Vision Intern</h3>
-        <div class="company">HunarPro Academy of Robotics</div>
-        <p>Designed and implemented computer vision systems enabling autonomous robotic decision-making in competitive
-          environments. Optimized vision algorithms for embedded platforms, including Jetson Nano, Studica VMX, and
-          Raspberry Pi, achieving low-latency inference for real-time robotic control.</p>
-        <div class="tags" style="margin-top:0.85rem;">
-          <span class="tag">Computer Vision</span><span class="tag">Jetson Nano</span><span class="tag">Raspberry
-            Pi</span><span class="tag">Robotics</span>
-        </div>
+        <div class="timeline-meta">Jun 2021 — Jul 2022 &nbsp;|&nbsp; Pune, India · On-site</div>
+        <h3>Edge AI &amp; Robotics Engineer</h3>
+        <div class="company">HunarPro Academy of Robotics · Apprenticeship</div>
+        <ul class="exp-points">
+            <li>Raised robot target-detection accuracy from 64% to 89%</li>
+            <li>Built TensorFlow Lite object recognition at under 45 ms/frame and 30+ FPS on embedded hardware</li>
+            <li>Designed 3D-printed sensor mounts in Fusion 360 for rapid prototyping</li>
+        </ul>
+        <div class="tags" style="margin-top:0.85rem;"><span class="tag">TensorFlow Lite</span><span class="tag">Object Detection</span><span class="tag">Robotics</span><span class="tag">Fusion 360</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">Feb 2020 — Apr 2021 &nbsp;|&nbsp; Tamil Nadu, India</div>
+        <h3>Machine Learning Engineer Intern (LabVIEW &amp; Python)</h3>
+        <div class="company">Aadhyaa Skills Research and Development · Internship</div>
+        <ul class="exp-points">
+            <li>Built LabVIEW computer vision models with 82% classification accuracy</li>
+            <li>Integrated NI Smart Camera and DAQ hardware for real-time vision at 17 FPS</li>
+            <li>Designed state-machine architectures for image acquisition and sensor sync</li>
+        </ul>
+        <div class="tags" style="margin-top:0.85rem;"><span class="tag">LabVIEW</span><span class="tag">Python</span><span class="tag">Computer Vision</span></div>
       </div>
     </div>
   </section>
