@@ -44,7 +44,8 @@
       --good-soft: #e7f7f0;
       --shadow: 0 1px 2px rgba(11, 13, 18, 0.04), 0 8px 24px -12px rgba(11, 13, 18, 0.10);
       --radius: 18px;
-      --maxw: 1180px;
+      --maxw: 1600px;
+      --gutter: clamp(16px, 4vw, 72px);
       --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
@@ -94,9 +95,9 @@
     }
 
     .wrap {
-      max-width: var(--maxw);
+      max-width: calc(var(--maxw) + 2 * var(--gutter));
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 var(--gutter);
     }
 
     .mono {
@@ -333,7 +334,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      font-size: clamp(2.1rem, 4vw, 4.2rem);
       line-height: 1.05;
       letter-spacing: -0.035em;
       font-weight: 600;
@@ -350,7 +351,7 @@
     .lede {
       font-size: 1.06rem;
       color: var(--ink-2);
-      max-width: 58ch;
+      max-width: 64ch;
       position: relative;
       z-index: 1;
     }
@@ -527,7 +528,7 @@
 
     .xp-row {
       display: grid;
-      grid-template-columns: 190px 1fr;
+      grid-template-columns: clamp(170px, 14vw, 240px) 1fr;
       gap: 28px;
       padding: 26px 0;
       border-bottom: 1px solid var(--line);
@@ -587,7 +588,7 @@
       color: var(--ink-2);
       font-size: 0.96rem;
       line-height: 1.55;
-      max-width: 78ch;
+      max-width: 110ch;
     }
 
     .xp li::before {
@@ -947,6 +948,18 @@
     }
 
     /* ---------------- RESPONSIVE ---------------- */
+    @media (min-width: 1500px) {
+      .proj-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .venture {
+        grid-column: span 2;
+        grid-template-columns: 1fr;
+        align-content: start;
+      }
+    }
+
     @media (max-width: 1024px) {
       .t-intro {
         grid-column: span 12;
@@ -1024,10 +1037,6 @@
     }
 
     @media (max-width: 620px) {
-      .wrap {
-        padding: 0 16px;
-      }
-
       .bento {
         gap: 10px;
       }
