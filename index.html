@@ -332,42 +332,6 @@
       pointer-events: none;
     }
 
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      align-self: flex-start;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--good);
-      background: var(--good-soft);
-      padding: 5px 12px 5px 10px;
-      border-radius: 999px;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 0 0 currentColor;
-      animation: pulse 2.4s infinite;
-    }
-
-    @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
-      }
-
-      70% {
-        box-shadow: 0 0 0 8px transparent;
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 transparent;
-      }
-    }
-
     .hero h1 {
       font-size: clamp(2.1rem, 4.4vw, 3.5rem);
       line-height: 1.05;
@@ -445,25 +409,34 @@
 
     .t-stats {
       grid-column: span 4;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px 14px;
-      align-content: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stat {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 10px 0;
+    }
+
+    .stat+.stat {
+      border-top: 1px solid var(--line);
     }
 
     .stat b {
-      display: block;
-      font-size: 1.85rem;
+      flex: none;
+      min-width: 2.6ch;
+      font-size: 1.7rem;
       font-weight: 600;
       letter-spacing: -0.03em;
       line-height: 1;
     }
 
     .stat span {
-      display: block;
-      font-size: 0.8rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-top: 6px;
       line-height: 1.35;
     }
 
@@ -1098,9 +1071,6 @@
         border-radius: 20px;
       }
 
-      .nav .btn-sm span {
-        display: none;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1164,10 +1134,6 @@
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm" href="mailto:srinivasallanki0106@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-          <span>Email me</span>
-        </a>
       </div>
     </div>
   </header>
@@ -1179,7 +1145,6 @@
       <div class="wrap bento">
 
         <div class="tile t-intro">
-          <span class="status"><span class="dot"></span>Gen AI Engineer at Virtusa</span>
           <h1>I build <em>AI agents</em> and vision systems that ship to production.</h1>
           <p class="lede">
             I design <strong>LLM agents and LangGraph orchestration</strong> for enterprise platforms, and
@@ -1209,7 +1174,6 @@
 
         <div class="tile t-stats" aria-label="Highlights">
           <div class="stat"><b>6</b><span>roles across AI, vision &amp; robotics</span></div>
-          <div class="stat"><b>96.8%</b><span>accuracy in published research</span></div>
           <div class="stat"><b>2×</b><span>AWS Associate certified</span></div>
           <div class="stat"><b>1st</b><span>IndiaSkills national robotics</span></div>
         </div>
